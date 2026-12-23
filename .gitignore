@@ -1,0 +1,11 @@
+*.zip
+/preview.png
+/mobile.png
+/*-scroll.png
+/scroll-preview.png
+/operative.png
+/partners.png
+/terminal.png
+.DS_Store
+Thumbs.db
+.env*

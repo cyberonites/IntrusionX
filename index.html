@@ -1,0 +1,151 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>IntrusionX III — Cyberonites Club</title>
+<style>
+@font-face{font-family:A;src:url(Anton.ttf)}*{box-sizing:border-box}html{scroll-behavior:smooth;--p:#ff721e;background:#070609;color:white;font:16px Arial}body,h1,h2,p{margin:0}a{color:inherit;text-decoration:none}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:3vw}header{position:absolute;top:0;width:100%;padding:22px 5%;z-index:2;border-bottom:1px solid #ffffff18;font-size:14px}.brand{font:bold 19px Arial;letter-spacing:-1px;display:flex;align-items:center;gap:12px}.mark{width:34px;height:30px;background:var(--p);clip-path:polygon(0 0,33% 0,100% 100%,67% 100%,50% 75%,33% 100%,0 100%,34% 50%,0 0,67% 0,100% 0,70% 43%,54% 19%,67% 0)}nav{color:#cec9d0}nav a:hover,footer a:hover,b{color:var(--p)}.btn,button{display:inline-flex;align-items:center;justify-content:center;gap:22px;border:1px solid #ffffff55;border-radius:7px;padding:16px 23px;font:bold 14px Arial;background:#0b090dcc;color:white;cursor:pointer;transition:.25s}header .btn{padding:12px 18px}.primary,.btn:hover,button:hover{background:var(--p);color:#090409;border-color:var(--p)}.primary:hover{background:white;border-color:white}.hero{height:100svh;min-height:680px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 86%,#4d0529,transparent 54%),linear-gradient(#060608,#100710 72%,#060508)}aside{position:absolute;width:100%;height:100%;mask-image:linear-gradient(black 84%,transparent)}main{text-align:center;position:relative;padding-top:42px;animation:enter .9s both}.mono,small{font:12px 'Courier New';letter-spacing:2px;text-transform:uppercase}.eyebrow{display:flex;align-items:center;justify-content:center;gap:16px}.eyebrow:before,.eyebrow:after{content:'';width:42px;height:1px;background:var(--p)}h1{font:normal min(17.6vw,28vh) /1.18 A;letter-spacing:-.035em;margin:18px 0 12px}h1 b{font-weight:400;display:inline-block;transform:skew(-9deg);margin-left:.025em}main p{font-size:clamp(16px,1.6vw,26px);letter-spacing:-.03em}main p b{margin:0 14px}.actions{margin-top:36px;display:flex;justify-content:center;gap:14px}.bottom{position:absolute;bottom:30px;left:5%;right:5%}.bottom button{border:none;padding:0;background:none;color:white}.bottom .mono{font-size:11px}.bottom b{font-size:18px}.ticker{background:var(--p);color:black;overflow:hidden;white-space:nowrap;padding:14px 0;font:25px A}.ticker span{display:inline-block;animation:move 24s linear infinite}article,footer{padding:8vw;border-bottom:1px solid #333}article small{color:var(--p)}h2{font:normal clamp(52px,7vw,130px)/1.1 A;text-transform:uppercase;margin:26px 0}article p,details{font:clamp(17px,1.5vw,25px)/1.6 Arial;color:#cbc6ce;max-width:780px;margin:24px 0}details{border-top:1px solid #444;padding-top:22px}summary{cursor:pointer;color:white}#partners{background:#eee8dc;color:black}#partners p{color:#343034}#partners small{color:#ac0945}img{width:100%;display:block}#contact{background:radial-gradient(ellipse at right bottom,#630530,transparent 70%)}footer{padding:32px 6%;flex-wrap:wrap;font-size:14px}dialog{background:#121411;color:white;padding:36px;border:1px solid #654;border-radius:15px;max-width:min(440px,92%)}dialog::backdrop{background:#000b}dialog p{margin:24px 0;line-height:1.6}dialog button{float:right;padding:6px 10px}@keyframes move{to{transform:translateX(-100%)}}@keyframes enter{from{opacity:0;transform:translateY(25px)}}@media(max-width:740px){nav{display:none}header{padding:20px 4%}.brand{font-size:16px;gap:6px}header .btn,.btn,button{padding:14px 12px;font-size:12px;gap:10px}.mono{font-size:10px;letter-spacing:1px}.hero{min-height:570px}main{padding:0}h1{font-size:20vw;margin:25px 0}main p b{margin:0 4px}.actions{gap:8px}article{padding:65px 6%}.bottom .mono{font-size:9px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+.hero{background:#000000;display:flex;padding:0 5%}
+aside{inset:0 -16% 0 auto;width:78%;background:url(lab.png) center/cover;mask-image:linear-gradient(90deg,transparent,#000 46%);opacity:.97}
+header{position:fixed;background:#070403aa;backdrop-filter:blur(18px);padding-block:14px}
+main{text-align:left;padding:0;text-shadow:0 3px 26px black}
+.eyebrow{justify-content:start;color:var(--p)}
+.eyebrow:after{display:none}
+h1{font-size:13.4vw;letter-spacing:-.02em;margin:18px 0}
+main p{font-size:clamp(22px,2.65vw,55px);letter-spacing:-.05em;font-weight:bold}
+.date{color:var(--p);font-size:16px;margin-top:16px}
+.actions{justify-content:start}
+.btn,button{border-radius:30px;background-color:#0a0c09}
+.primary{background:var(--p)}
+#about{min-height:84svh;display:grid;align-content:center;justify-items:start;background:radial-gradient(circle at 90% 80%,#391807,transparent 48%)}
+#about h2{font-size:10vw;transition:1s;filter:blur(15px);transform:translateY(55px)}
+#about.visible h2{filter:none;transform:none}
+#history{padding:0;height:295svh}
+#history section{height:100svh;position:sticky;top:0;overflow:hidden;background:radial-gradient(ellipse,#401707,#080504 65%)}
+.caption{position:absolute;left:6%;top:18%;z-index:15;pointer-events:none;text-shadow:0 2px 12px black}
+details{position:absolute;left:60%;top:56%;width:min(55%,690px);padding:clamp(24px,4vw,70px);margin:0;background:linear-gradient(120deg,#100905 20%,#100905c9),url(lab.png) center/cover;border:1px solid #995029;border-radius:18px;box-shadow:0 30px 70px black}
+summary{list-style:none;font:clamp(30px,4vw,64px)/1.15 A;color:var(--p);margin-bottom:20px;cursor:default}
+#partners{background:#ebeee5}
+#partners small,#partners a{color:#344413;font:bold 14px monospace;text-transform:uppercase}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));margin:22px 0 45px;gap:1px;background:#c3c8ba}
+.names span{padding:30px 10px;background:#ebeee5;text-align:center;font:bold 21px Arial;letter-spacing:-1px}
+#contact{background:radial-gradient(ellipse at right bottom,#561e04,transparent 70%)}
+@media(max-width:740px){
+.hero{align-items:end;padding-bottom:12svh}
+aside{right:0;width:100%;height:68%;mask-image:linear-gradient(black 55%,transparent)}
+main{width:100%;text-align:center}
+.eyebrow,.actions{justify-content:center}
+h1{font-size:21vw;margin:12px 0}
+.actions{margin-top:21px}
+details{width:78%;left:50%;top:58%;font-size:15px}
+.caption{top:14%}
+#about h2{font-size:15vw}
+.names{grid-template-columns:1fr 1fr}
+.names span{font-size:16px;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){
+#history,#history section{height:auto;padding:5%;position:static}
+details,.caption{position:static;width:100%;margin:20px 0}
+#about h2{transition:none;filter:none;transform:none}
+}
+
+#intro{height:250svh;background:black}
+.hero{position:sticky;top:0;height:100svh;min-height:0;display:block;background:black}
+aside{inset:16% auto auto 50%;width:100%;height:84%;background-size:100% 100%;mask-image:none;transform-origin:50% 56%;transform:translateX(-50%)}
+main{position:absolute;top:max(84px,11%);left:0;width:100%;text-align:center;animation:none}
+.eyebrow{justify-content:center}
+.eyebrow:after{display:block}
+h1{font-size:min(15vw,17svh);margin:1vh 0}
+main p{font-size:clamp(18px,2.7svh,35px)}
+.date,.actions{position:fixed;bottom:9%;margin:0}
+.date{left:5%;font:bold clamp(20px,2.4vw,44px) A}
+.actions{right:5%}
+.bottom{bottom:3%}
+.inside{position:absolute;inset:0;display:grid;justify-items:center;align-content:center;text-align:center;opacity:0;visibility:hidden;background:radial-gradient(#230d03e6,#030100)}
+.inside p{line-height:1.65;margin-bottom:28px}
+.inside small,#partners small{color:var(--p)}
+#partners{height:420svh;background:#0c0907;color:white;padding:0}
+#partners section{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:7vh 5% 0}
+#partners h2{font-size:min(12vw,10vh);margin:2vh 0 4vh}
+.rail{display:grid;grid-template-rows:repeat(3,min(15svh,150px));grid-auto-flow:column;grid-auto-columns:clamp(170px,20vw,370px);width:max-content;gap:12px;will-change:transform}
+figure{margin:0;border-radius:12px;display:grid;grid-template-rows:1fr auto;overflow:hidden;padding:12px;background:#faf8f6;color:#62564f}
+figure.dark{background:#242220;color:#ccc}
+figure img{height:100%;min-height:0;width:100%;object-fit:contain;padding:4px 10%}
+figcaption{text-align:center;font:11px monospace;padding-top:5px}
+.meter{height:2px;margin:4vh 0 2vh;background:linear-gradient(90deg,var(--p) var(--progress,0%),#443328 0)}
+.sources,#partners a{font:13px Arial;color:#ccc;text-transform:none}
+#partners a{color:var(--p)}
+@media(max-aspect-ratio:1/1){aside{width:174%;height:62%;top:26%}.actions{left:0;right:0;bottom:9%}.date{left:0;right:0;bottom:17%}h1{font-size:20vw;margin:2vh 0}main{top:15%}.hero .bottom{bottom:2%}}
+@media(max-height:600px){main{top:75px}.eyebrow{display:none}.bottom{display:none}.actions,.date{bottom:4%}figure{padding:4px}figcaption{display:none}}
+@media(prefers-reduced-motion:reduce){#intro,#partners,#partners section{height:auto}#partners section{padding:100px 5%}.rail{width:100%;overflow:auto}.meter{margin:18px 0}}
+.hero{isolation:isolate;transform:translateZ(0)}
+.date{color:white;text-shadow:0 2px 6px black;background:#090503b8;padding:3px 10px;border-left:3px solid var(--p)}
+@media(prefers-reduced-motion:no-preference){.rail{transition:transform .24s cubic-bezier(.2,.65,.3,1)}}
+</style><link rel="stylesheet" href="motion.css">
+<header><a class="brand" href="#"><i class="mark"></i>IntrusionX</a><nav><a href="#about">About</a><a href="#history">Past events</a><a href="#partners">Sponsors</a><a href="#contact">Contact</a></nav><a class="btn" href="#contact">Become a sponsor ↗</a></header>
+<div id="intro"><section class="hero"><aside><div class="scene"></div><div class="display"><div class="inside"><small>01 / IntrusionX · Edition 03</small><h2>THE <em>challenge</em></h2><p>On 13–14 March, join GLA University’s Cyberonites Club for the third edition of IntrusionX. Team up to tackle real-world cybersecurity problems and build tools to protect digital systems.</p><a class="btn primary" href="#history">Explore past events ↓</a></div></div></aside><main><div class="mono eyebrow">Cyberonites Club presents</div><h1>INTRUSION<b>X</b></h1><p>Cybersecurity Hackathon</p><div class="date mono">13 — 14 March</div><div class="actions"><button class="primary" onclick="document.querySelector('dialog').showModal()">Registration ↗</button><a class="btn" href="brochure.pdf" target="_blank">View brochure ↗</a></div></main>
+<div class="row bottom"><div class="mono"><b>///</b> Third Edition</div><a class="mono" href="#about">Scroll to explore <b>↓</b></a></div></section><div id="about"></div></div>
+<div class="ticker" aria-hidden="true"></div>
+
+<article id="history"><section><div class="caption"><small>02 / Cyberonites archives</small><h2>Past events</h2></div><details open><summary onclick="return false">EscalateX V2 · November 2025</summary>On 8–9 November, students met cybersecurity professionals for expert talks and put their skills to work in a Capture the Flag competition.</details><details open><summary onclick="return false">IntrusionX II · April 2026</summary>Over 990 participants joined the 36-hour hackathon to collaborate on cybersecurity challenges.</details><details open><summary onclick="return false">TraceOps · September 2026</summary>Hosted by Cyberonites Club<br>Led by Dr Mr OOOPs</details><details open><summary onclick="return false">Seize Da Flaq · November 2026</summary>Finalists gathered at GLA University for the third edition on 21–22 November. <a href="https://seizedaflaq.cyberonites.com"><b>Visit the event ↗</b></a></details></section></article>
+<article id="partners"><section><small>03 / Community</small><h2>Past sponsors</h2><div class="rail"><figure class="white"><img src="logos/0.webp" alt="Altered Security"><figcaption>Altered Security</figcaption></figure><figure class="white"><img src="logos/1.webp" alt="Cyber Intelligence Global"><figcaption>Cyber Intelligence Global</figcaption></figure><figure class="white"><img src="logos/2.webp" alt="Multigrad"><figcaption>Multigrad</figcaption></figure><figure class="dim"><img src="logos/3.webp" alt="Offensive Security"><figcaption>Offensive Security</figcaption></figure><figure class="dim"><img src="logos/4.webp" alt="YCF Team"><figcaption>YCF Team</figcaption></figure><figure class="invert"><img src="logos/5.webp" alt="Abhibus"><figcaption>Abhibus</figcaption></figure><figure class="dim"><img src="logos/6.webp" alt="Bootcoding"><figcaption>Bootcoding</figcaption></figure><figure class="invert"><img src="logos/7.webp" alt="Burgerjn"><figcaption>Burgerjn</figcaption></figure><figure class="invert"><img src="logos/8.webp" alt="CSATA"><figcaption>CSATA</figcaption></figure><figure class="dim"><img src="logos/9.webp" alt="CTF7"><figcaption>CTF7</figcaption></figure><figure class="white"><img src="logos/10.webp" alt="Cyberfrat Nextgen"><figcaption>Cyberfrat Nextgen</figcaption></figure><figure class="dim"><img src="logos/11.webp" alt="Defronix"><figcaption>Defronix</figcaption></figure><figure class="white"><img src="logos/12.webp" alt="Fizzify"><figcaption>Fizzify</figcaption></figure><figure class="white"><img src="logos/13.webp" alt="GiveMyCerti"><figcaption>GiveMyCerti</figcaption></figure><figure class="white"><img src="logos/14.webp" alt="InterviewBuddy"><figcaption>InterviewBuddy</figcaption></figure><figure class="invert"><img src="logos/15.webp" alt="Market Mafia"><figcaption>Market Mafia</figcaption></figure><figure class="invert"><img src="logos/16.png" alt="Modern Security"><figcaption>Modern Security</figcaption></figure><figure class="white"><img src="logos/18.webp" alt="OSEN"><figcaption>OSEN</figcaption></figure><figure class="invert"><img src="logos/20.webp" alt="SquareBoat"><figcaption>SquareBoat</figcaption></figure><figure class="white"><img src="logos/21.webp" alt="Unstop"><figcaption>Unstop</figcaption></figure><figure class="dim"><img src="logos/22.jpeg" alt="Hacksitone"><figcaption>Hacksitone</figcaption></figure><figure class="white"><img src="logos/23.png" alt="QArena"><figcaption>QArena</figcaption></figure><figure class="white"><img src="logos/24.png" alt="Barracks"><figcaption>Barracks</figcaption></figure><figure class="white"><img src="logos/25.webp" alt="Caido"><figcaption>Caido</figcaption></figure><figure class="white"><img src="logos/26.png" alt="CyberWarfare Labs"><figcaption>CyberWarfare Labs</figcaption></figure><figure class="dim"><img src="logos/27.jpg" alt="JetBrains"><figcaption>JetBrains</figcaption></figure><figure class="white"><img src="logos/28.png" alt="CyberDefentech"><figcaption>CyberDefentech</figcaption></figure><figure class="white"><img src="logos/29.png" alt="Hackviser"><figcaption>Hackviser</figcaption></figure><figure class="invert"><img src="logos/30.jpg" alt="The SecOps Group"><figcaption>The SecOps Group</figcaption></figure><figure class="dim"><img src="logos/31.png" alt="JSMON"><figcaption>JSMON</figcaption></figure><figure class="dim"><img src="logos/32.jpg" alt="GoPwnIt"><figcaption>GoPwnIt</figcaption></figure><figure class="dim"><img src="logos/33.jpg" alt="HackerDNA"><figcaption>HackerDNA</figcaption></figure><figure class="dim"><img src="logos/34.jpg" alt="Kalp Intelligence"><figcaption>Kalp Intelligence</figcaption></figure><figure class="dim"><img src="logos/35.png" alt="Saranik"><figcaption>Saranik</figcaption></figure><figure class="white"><img src="logos/36.png" alt="StartupNews.fyi"><figcaption>StartupNews.fyi</figcaption></figure><figure class="invert"><img src="logos/37.png" alt=".xyz"><figcaption>.xyz</figcaption></figure></div><div class="meter"></div><div class="sources">Previous partners of <a href="https://cyberonites.com">Cyberonites ↗</a> and <a href="https://seizedaflaq.cyberonites.com">Seize Da Flaq ↗</a></div></section></article>
+<article id="contact"><small>04 / Get in touch</small><h2>Partner with us</h2><p>Meet student teams and support hands-on cybersecurity education. Contact Cyberonites Club to discuss sponsorship for the third edition.</p><a class="btn primary" href="mailto:support@cyberonites.com?subject=IntrusionX%20Sponsorship">support@cyberonites.com ↗</a></article>
+<footer><a href="https://cyberonites.com">Cyberonites Club ↗</a>GLA University, Mathura<a href="https://instagram.com/official_cyberonites">Instagram ↗</a><a href="#">Back to top ↑</a></footer>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form><small>13–14 March</small><h3>Registration updates</h3><p>The registration link and venue are pending. Email Cyberonites Club for participation details.</p><a class="btn primary" href="mailto:support@cyberonites.com?subject=IntrusionX%20Registration">Ask about registration ↗</a></dialog>
+<script>
+document.querySelector('.ticker').innerHTML=('<span>'+ 'INTRUSIONX　✦　13–14 MARCH　✦　CYBERONITES CLUB　✦　EDITION 03　✦　'.repeat(3)+'</span>').repeat(2)
+const stage=document.querySelector('#history'), cards=[...document.querySelectorAll('details')], hero=document.querySelector('aside')
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+const intro=document.querySelector('#intro'),rail=document.querySelector('.rail'),partners=document.querySelector('#partners'),inside=document.querySelector('.inside')
+const clamp=n=>Math.max(0,Math.min(n,1))
+
+const scene=hero.firstElementChild,display=hero.lastElementChild, contact=document.querySelector('#contact')
+let target=scrollY, position=target, frame=0
+let previousTime=0
+function paint(now=performance.now()){
+ frame=0
+ if(reduced.matches)return
+ const dt=Math.min(50,now-previousTime)
+ previousTime=now
+ position+=(target-position)*(1-Math.exp(-dt/68))
+ if(Math.abs(target-position)<.4)position=target
+ else frame=requestAnimationFrame(paint)
+ const w=hero.parentElement.clientWidth,h=hero.parentElement.clientHeight
+ const k=clamp(position/(intro.offsetHeight-h))
+ const z=k*k*(3-2*k)
+ const width=Math.max(w,Math.min(1.36*h,2.46*w)),height=width*941/1672
+ const fit=Math.min(.35*width/w,.369*height/h)
+ const scale=Math.pow(1/fit,z)
+ const cy=h*(.63-.13*z)
+ const sw=.35*width*scale,sh=.369*height*scale
+ if(scene.style.width!==width+'px')Object.assign(scene.style,{width:width+'px',height:height+'px'})
+ scene.style.transform='translate3d(-50%,'+(cy-height*.52)+'px,0) scale('+scale+')'
+ Object.assign(display.style,{left:(w-sw)/2+'px',top:(cy-sh/2)+'px',width:sw+'px',height:sh+'px'})
+ inside.style.transform='translate(-50%,-50%) scale('+Math.min(1,fit*scale)+')'
+ const fade=clamp(1-k*4)
+ for(const el of document.querySelectorAll('main,.bottom')){
+  el.style.opacity=fade
+  el.inert=fade===0
+ }
+ document.querySelector('h1').style.filter='blur('+(1-fade)*10+'px)'
+ const q=clamp((position-partners.offsetTop)/(partners.offsetHeight-partners.firstElementChild.offsetHeight))
+ rail.style.transform='translate3d('+(-q*(rail.scrollWidth-w*.9))+'px,0,0)'
+ partners.style.setProperty('--progress',q*100+'%')
+ let p=clamp((position-stage.offsetTop)/(stage.offsetHeight-h))
+ const step=p*(cards.length-1),base=Math.floor(step),fraction=step-base
+ const progress=base+fraction*fraction*(3-2*fraction)
+ cards.forEach((el,i)=>{
+  let d=i-progress
+  el.style.transform='translate(-50%,-50%) translate('+d*72+'%,'+(-d*72)+'%) rotateY('+d*30+'deg) rotate('+(-6+d*6)+'deg) scale('+(1-Math.abs(d)*.2)+')'
+  el.style.opacity=clamp(1-Math.abs(d)*(w<900?1.35:.8))
+  el.style.zIndex=10-Math.round(Math.abs(d)*5)
+ })
+ const reveal=(el,offset)=>{
+  const r=clamp((el.getBoundingClientRect().top-(el.shift||0)-h*.89)/(.11*h)+offset)
+  el.shift=r*42;el.style.opacity=1-r
+  el.style.transform='translateY('+r*42+'px)'
+ }
+ for(const el of document.querySelectorAll('.caption,#partners h2,#contact>*'))reveal(el,0)
+ contact.style.setProperty('--rise',contact.getBoundingClientRect().top*.35+'px')
+}
+function update(){target=scrollY;if(!frame)frame=requestAnimationFrame(paint)}
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update);paint()
+</script></html>
+
