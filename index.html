@@ -172,4 +172,37 @@ function updateJourney(y){
 }
 function update(){target=scrollY;if(!frame)frame=requestAnimationFrame(paint)}
 addEventListener('scroll',update,{passive:true});addEventListener('resize',update);paint()
+// Limit how far a slow frame can advance across the pinned sections.
+let contactFrame=0
+function cancelContactScroll(){
+ cancelAnimationFrame(contactFrame)
+ contactFrame=0
+}
+for(const type of ['wheel','touchstart','pointerdown','keydown','popstate','resize']){
+ addEventListener(type,cancelContactScroll,{passive:true})
+}
+document.querySelectorAll('header a[href="#contact"]').forEach(link=>{
+ link.addEventListener('click',event=>{
+  if(reduced.matches||event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+  event.preventDefault()
+  cancelContactScroll()
+  const from=scrollY
+  const end=Math.min(document.documentElement.scrollHeight-innerHeight,
+   from+contact.getBoundingClientRect().top-document.querySelector('header').offsetHeight)
+  const duration=Math.min(2700,450+Math.abs(end-from)/innerHeight*155)
+  let elapsed=0,last=performance.now()
+  function travel(now){
+   elapsed+=Math.min(32,Math.max(0,now-last))
+   last=now
+   const t=Math.min(1,elapsed/duration)
+   scrollTo({top:from+(end-from)*(1-Math.cos(Math.PI*t))/2,behavior:'instant'})
+   if(t<1){contactFrame=requestAnimationFrame(travel);return}
+   contactFrame=0
+   if(location.hash!=='#contact')history.pushState(null,'','#contact')
+   contact.tabIndex=-1
+   contact.focus({preventScroll:true})
+  }
+  contactFrame=requestAnimationFrame(travel)
+ })
+})
 </script></html>
